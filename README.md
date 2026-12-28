@@ -1,24 +1,26 @@
 # brads-site
 
-The brads.io website: privacy policy (studio-wide and per app), terms (Apple's Standard EULA) and support.
-Plain static HTML, built by one Python script, served free by GitHub Pages.
+Sends every brads.io address to its page on [gyra.io](https://gyra.io). brads was the studio's old name; gyra replaced it
+on 2026-11-12. Plain static HTML, built by one Python script, served free by GitHub Pages from `main` `/docs`.
+
+| brads.io | goes to |
+|---|---|
+| `/`, `/stitchwell/` | `https://gyra.io/stitchwell/` |
+| `/privacy/stitchwell/` | `https://gyra.io/stitchwell/privacy/` |
+| `/privacy/` | `https://gyra.io/privacy/` |
+| `/support/` | `https://gyra.io/support/` |
+| `/terms/` | `https://gyra.io/terms/` |
+| anything else (404) | `https://gyra.io/` |
+
+GitHub Pages cannot send a 301, so each page is an instant meta refresh plus `rel=canonical` and a plain link.
 
 ## Edit and rebuild
 
-1. Change the settings or the `APPS` list at the top of `build.py`.
-2. Run `python3 build.py`. This rewrites `docs/`.
+1. Change `REDIRECTS` at the top of `build.py`.
+2. Run `python3 build.py`. This rewrites `docs/`, including `docs/CNAME`; keep that file, or the domain disconnects.
 3. Commit and push. GitHub Pages republishes in about a minute.
 
-Add an app to `APPS` shortly before its App Store submission. The repo is public, so unreleased apps stay out of it.
-
-## URLs for App Store Connect
-
-| Field | Value |
-|---|---|
-| Privacy Policy URL | `https://brads.io/privacy/<app>/` (e.g. `https://brads.io/privacy/stitchwell/`) |
-| Support URL | `https://brads.io/support/` |
-| Marketing URL (optional) | `https://brads.io/` |
-| License Agreement | Apple's Standard EULA (the default; nothing to upload) |
+Do not use brads.io addresses in App Store Connect or in an app. New pages belong in the gyra.io site.
 
 ## One-time setup (owner)
 
@@ -49,8 +51,6 @@ If WordPress.com won't let you edit root records, the domain is probably still c
 ### 3. Turn on HTTPS
 After DNS has spread (minutes to a few hours), go back to GitHub › Settings › Pages, wait for the domain check to pass, and tick **Enforce HTTPS**.
 
-### 4. Make the support address work
-`support@brads.io` is printed on every page. In WordPress.com › Domains › brads.io › Email, set up **email forwarding** for `support@` to your inbox (verify it's free on your plan).
-
-### 5. Check it
-`dig +short NS brads.io` shows `wordpress.com` servers, `dig +short brads.io` shows the four `185.199.x.153` addresses, and `https://brads.io/privacy/stitchwell/` loads the Stitchwell policy.
+### 4. Check it
+`dig +short NS brads.io` shows `wordpress.com` servers, `dig +short brads.io` shows the four `185.199.x.153` addresses, and
+`https://brads.io/privacy/stitchwell/` lands on `https://gyra.io/stitchwell/privacy/`.
